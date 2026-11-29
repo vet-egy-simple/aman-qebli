@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBF8F3">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="أمان">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>كتالوج منتجات الشركة البيطرية أمان — قطاع الصعيد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== نظام التصميم =====
+   الخط: Cairo فقط (400 / 600 / 700 / 800)
+   الألوان: أبيض دافئ للخلفية، فحمي للنص، عنابي للأفعال والأسعار، ذهبي خافت للتفاصيل بس
+   البصمة: الخط المزدوج (عنابي + ذهبي) والحلقة المزدوجة المستوحاة من شعار الشركة
+   الشكل: خطوط رفيعة وترقيم تحريري بدل الكروت والظلال، وزوايا شبه حادة */
+:root{
+  --bg:#FBF8F3; --paper:#FFFFFF; --ink:#26231F; --muted:#756E67;
+  --rule:#DDD6CB; --rule2:#C6BDAF;
+  --burg:#7A1018; --burg-d:#5C0B12; --gold:#B8913A; --tint:#F6ECE8;
+  --hh:68px; --lg:52px; --r:3px;
+}
+body.scrolled{--hh:52px;--lg:36px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hh) + 56px)}
+body{margin:0;padding-top:68px;background:var(--bg);color:var(--ink);font-family:"Cairo",system-ui,"Segoe UI",Tahoma,sans-serif;font-size:16px;line-height:1.6;font-feature-settings:"tnum";
+  padding-bottom:calc(28px + env(safe-area-inset-bottom,0))}
+body.has-cart{padding-bottom:calc(92px + env(safe-area-inset-bottom,0))}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--burg);outline-offset:2px}
+.hidden{display:none!important}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.ic{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- الهيدر ---------- */
+.top{position:fixed;top:0;inset-inline:0;z-index:40;height:var(--hh);background:var(--bg);transition:height .18s ease}
+.top::after{content:"";position:absolute;inset-inline:0;bottom:-4px;height:1px;background:var(--burg);box-shadow:0 2px 0 var(--gold)}
+.top-in{height:100%;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;background:none;border:0;padding:0;text-align:right}
+.brand img{height:var(--lg);width:auto;display:block;transition:height .18s ease}
+.brand b{display:block;font-size:17px;font-weight:800;line-height:1.25;color:var(--burg)}
+.brand span{display:block;font-size:12px;color:var(--muted);line-height:1.4;margin-top:1px}
+body.scrolled .brand span{display:none}
+.cart-btn{position:relative;flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;background:none;border:0;color:var(--ink)}
+.cart-btn .ic{width:24px;height:24px}
+.badge{position:absolute;top:3px;inset-inline-start:0;min-width:18px;height:18px;padding:0 4px;border-radius:2px;background:var(--burg);color:#fff;font-size:11.5px;font-weight:800;display:grid;place-items:center;line-height:1}
+
+/* ---------- العنوان التحريري ---------- */
+.hero{position:relative;padding:26px 0 6px;overflow:hidden}
+.hero::before{content:"";position:absolute;left:-96px;top:-34px;width:150px;height:150px;border-radius:50%;border:1px solid var(--gold);
+  box-shadow:0 0 0 8px var(--bg),0 0 0 9px var(--burg),0 0 0 17px var(--bg),0 0 0 18px var(--gold);opacity:.5;pointer-events:none}
+.hero h1{position:relative;margin:0;max-width:15em;font-size:clamp(25px,6.6vw,38px);font-weight:800;line-height:1.3;text-wrap:balance}
+.hero p{position:relative;margin:8px 0 0;font-size:14px;color:var(--muted);max-width:30em}
+
+/* ---------- الخطوات ---------- */
+.steps{--p:0;position:relative;list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr)}
+.steps::before{content:"";position:absolute;top:6px;inset-inline:16.667%;height:1px;background:var(--rule2)}
+.steps::after{content:"";position:absolute;top:6px;right:16.667%;width:calc(var(--p) * 33.333%);height:1px;background:var(--burg);transition:width .25s ease}
+.steps li{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;color:var(--muted);line-height:1.3}
+.steps .mk{position:relative;z-index:1;width:13px;height:13px;border-radius:50%;background:var(--bg);border:1.5px solid var(--rule2);margin-bottom:5px}
+.steps .no{font-size:11.5px;font-weight:700;letter-spacing:.04em}
+.steps .lb{font-size:12.5px;font-weight:600}
+.steps li.done{color:var(--ink)}
+.steps li.done .mk{background:var(--burg);border-color:var(--burg)}
+.steps li.cur{color:var(--burg)}
+.steps li.cur .mk{background:var(--paper);border-color:var(--burg);box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--gold)}
+.steps li.cur .lb{font-weight:800}
+
+/* ---------- البحث ---------- */
+.search{margin-top:24px;display:flex;align-items:center;gap:10px;height:48px;border-bottom:1px solid var(--ink)}
+.search:focus-within{border-bottom-color:var(--burg);box-shadow:0 1px 0 var(--burg)}
+.search .ic{color:var(--muted)}
+.search input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;font-size:16px}
+.search input::placeholder{color:#9B948B}
+.search input::-webkit-search-cancel-button{display:none}
+.search .clear{display:none;align-items:center;gap:4px;border:0;background:none;color:var(--muted);font-size:13px;font-weight:600;padding:6px 0}
+.search .clear .ic{width:15px;height:15px}
+.search.has .clear{display:flex}
+
+/* ---------- التخطيط ---------- */
+.layout{display:block}
+aside.side{margin-top:8px}
+
+/* فهرس الأقسام */
+.toc{display:grid;grid-template-columns:18px 24px 1fr auto;align-items:center;gap:6px;width:100%;min-height:46px;padding:0;background:none;border:0;border-bottom:1px solid var(--rule);text-align:right;color:var(--ink);scroll-margin-top:calc(var(--hh) + 14px)}
+
+.toc .mkr{width:9px;height:9px;border-radius:50%}
+.toc .no{font-size:12px;font-weight:700;color:var(--muted)}
+.toc .nm{font-size:15px;font-weight:600}
+.toc .ct{font-size:13px;color:var(--muted);padding-inline-start:8px}
+.toc:hover .nm{color:var(--burg)}
+.toc[aria-pressed="true"]{color:var(--burg)}
+.toc[aria-pressed="true"] .mkr{border:1.5px solid var(--burg);background:var(--paper);box-shadow:0 0 0 2.5px var(--bg),0 0 0 3.5px var(--gold)}
+.toc[aria-pressed="true"] .no{color:var(--gold)}
+.toc[aria-pressed="true"] .nm{font-weight:800}
+.toc.sale .nm::after{content:"";display:inline-block;width:6px;height:6px;margin-inline-start:8px;background:var(--burg);vertical-align:middle}
+.subs{display:flex;flex-wrap:wrap;gap:2px 20px;padding:8px 44px 12px 0;border-bottom:1px solid var(--rule)}
+.sb{background:none;border:0;padding:3px 0;font-size:13px;color:var(--muted);line-height:1.6}
+.sb small{font-size:11.5px;margin-inline-start:3px}
+.sb[aria-pressed="true"]{color:var(--burg);font-weight:800;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+
+/* ---------- القائمة ---------- */
+main.col{min-width:0}
+.hd{display:flex;align-items:baseline;gap:12px;margin:30px 0 0;padding-bottom:9px;border-bottom:1px solid var(--ink)}
+.hd:first-child{margin-top:22px}
+.hd .no{font-size:13px;font-weight:700;color:var(--gold)}
+.hd h2{margin:0;font-size:20px;font-weight:800;line-height:1.3}
+.hd .ct{margin-inline-start:auto;font-size:13px;color:var(--muted)}
+.sh{display:flex;justify-content:space-between;margin:20px 0 0;padding-bottom:5px;border-bottom:1px solid var(--rule2);font-size:13px;font-weight:800;color:var(--burg)}
+.sh span:last-child{font-weight:600;color:var(--muted)}
+.row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto 102px;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.row.hasimg{grid-template-columns:46px minmax(0,1fr) auto 102px}
+.row.in::before{content:"";position:absolute;top:-1px;bottom:-1px;right:-10px;width:3px;background:var(--burg)}
+.row .th{width:46px;height:46px;object-fit:contain;background:var(--paper);border:1px solid var(--rule)}
+.row .nm{margin:0;font-size:15.5px;font-weight:700;line-height:1.5;overflow-wrap:anywhere}
+.row .meta{margin:1px 0 0;font-size:12.5px;color:var(--muted);line-height:1.45}
+.tag{display:inline-block;margin-inline-start:8px;padding:0 6px;border:1px solid var(--burg);border-radius:2px;color:var(--burg);font-size:11px;font-weight:800;line-height:1.55;vertical-align:middle}
+.pr{min-width:58px;text-align:center;font-size:17.5px;font-weight:800;color:var(--burg);line-height:1.1}
+.pr small{display:block;margin-top:2px;font-size:11px;font-weight:600;color:var(--muted)}
+.pr.ask{font-size:12px;font-weight:700;color:var(--muted);line-height:1.35}
+.add{width:100%;height:38px;display:flex;align-items:center;justify-content:center;gap:5px;background:none;border:1px solid var(--burg);border-radius:var(--r);color:var(--burg);font-size:13.5px;font-weight:700}
+.add .ic{width:15px;height:15px;stroke-width:2.4}
+.add:hover{background:var(--burg);color:#fff}
+.qty{display:flex;align-items:center;height:38px;border:1px solid var(--burg);border-radius:var(--r);background:var(--paper)}
+.qty button{flex:none;width:32px;height:100%;border:0;background:none;display:grid;place-items:center;color:var(--burg)}
+.qty button:hover{background:var(--tint)}
+.qty .ic{width:15px;height:15px;stroke-width:2.4}
+.qty input{flex:1;min-width:0;width:100%;height:100%;border:0;outline:0;background:none;text-align:center;font-weight:800;font-size:15.5px;padding:0}
+.empty{margin-top:22px;padding:26px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);color:var(--muted)}
+.empty b{display:block;color:var(--ink);font-size:17px}
+
+footer.site{margin:40px 0 0;padding:20px 0 6px;border-top:1px solid var(--burg);position:relative;text-align:center;font-size:12.5px;color:var(--muted)}
+footer.site::before{content:"";position:absolute;inset-inline:0;top:2px;height:1px;background:var(--gold)}
+footer.site strong{display:block;margin-bottom:2px;color:var(--burg);font-size:13.5px}
+
+/* ---------- تثبيت كتطبيق ---------- */
+.install{margin:0 0 20px}
+.install button{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;background:none;border:1px solid var(--burg);border-radius:var(--r);color:var(--burg);font-weight:700;font-size:14px}
+.install button:hover{background:var(--burg);color:#fff}
+.install p{margin:10px auto 0;max-width:30em;font-size:12.5px;color:var(--muted);line-height:1.6}
+
+/* ---------- شريط الأقسام (موبايل، بيظهر بعد الفهرس) ---------- */
+.dock{position:fixed;top:var(--hh);inset-inline:0;z-index:35;height:42px;background:var(--bg);border-bottom:1px solid var(--rule);
+  opacity:0;pointer-events:none;transform:translateY(-6px);transition:opacity .15s,transform .15s}
+body.dock-on .dock{opacity:1;pointer-events:auto;transform:none}
+.dock-in{height:100%;display:flex;align-items:stretch;gap:20px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
+.dock-in::-webkit-scrollbar{display:none}
+.dock-in button{flex:none;background:none;border:0;border-bottom:2px solid transparent;padding:0;font-size:13.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+.dock-in button small{font-size:11.5px;margin-inline-start:4px}
+.dock-in button[aria-pressed="true"]{color:var(--burg);border-bottom-color:var(--burg);font-weight:800}
+
+/* ---------- شريط السلة ---------- */
+.cartbar{position:fixed;inset-inline:0;bottom:0;z-index:30;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0));background:var(--paper);border-top:1px solid var(--ink);
+  transform:translateY(110%);transition:transform .2s ease}
+.cartbar.on{transform:none}
+.cartbar .in{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cartbar .sum small{display:block;font-size:12.5px;color:var(--muted);line-height:1.3}
+.cartbar .sum b{font-size:19px;font-weight:800;line-height:1.35}
+.cta{flex:none;height:46px;padding:0 24px;border:0;border-radius:var(--r);background:var(--burg);color:#fff;font-weight:800;font-size:15.5px}
+.cta:hover{background:var(--burg-d)}
+
+/* ---------- مراجعة الطلب ---------- */
+.overlay{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;background:rgba(38,35,31,.45)}
+.overlay.on{display:flex}
+.sheet{width:100%;max-width:620px;max-height:94vh;display:flex;flex-direction:column;background:var(--bg);border-top:3px solid var(--burg);border-radius:10px 10px 0 0}
+.sheet-h{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 0}
+.sheet-h h2{margin:0;font-size:21px;font-weight:800}
+.x{display:flex;align-items:center;gap:4px;background:none;border:0;padding:6px 0;color:var(--muted);font-size:13px;font-weight:600}
+.x .ic{width:16px;height:16px}
+.sheet .steps{margin:14px 20px 0}
+.sheet-b{overflow:auto;padding:4px 20px 8px}
+.lh{display:flex;justify-content:space-between;align-items:baseline;margin:20px 0 0;padding-bottom:6px;border-bottom:1px solid var(--ink);font-size:14px;font-weight:800;color:var(--burg)}
+.lh span:last-child{color:var(--ink)}
+.line{display:grid;grid-template-columns:minmax(0,1fr) 108px 30px;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--rule)}
+.line .n{font-size:14.5px;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+.line .n span{font-weight:400;color:var(--muted)}
+.line .lt{font-size:12.5px;color:var(--muted);margin-top:1px}
+.line .qty{height:34px}.line .qty button{width:30px}
+.rm{width:30px;height:30px;display:grid;place-items:center;background:none;border:0;color:var(--muted)}
+.rm .ic{width:17px;height:17px}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;padding:12px 0 2px;border-top:1px solid var(--ink);position:relative}
+.total::before{content:"";position:absolute;inset-inline:0;top:2px;height:1px;background:var(--ink)}
+.total .cnt{font-size:12.5px;color:var(--muted);font-weight:600}
+.total span:first-child{font-weight:700}
+.total b{font-size:24px;font-weight:800;color:var(--burg)}
+.note{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+.form{display:grid;gap:14px;padding:18px 0 8px}
+.field label{display:block;font-size:12.5px;font-weight:700;color:var(--muted)}
+.field input,.field textarea{width:100%;padding:8px 0;border:0;border-bottom:1px solid var(--rule2);border-radius:0;background:none;outline:0;font-size:16px}
+.field input{height:42px;padding-block:0}
+.field textarea{min-height:64px;resize:vertical}
+.field input:focus,.field textarea:focus{border-bottom-color:var(--burg);box-shadow:0 1px 0 var(--burg)}
+.field.bad input,.field.bad textarea{border-bottom-color:#B03226;box-shadow:0 1px 0 #B03226}
+.field .err{display:none;margin-top:3px;font-size:12.5px;color:#B03226}
+.field.bad .err{display:block}
+.sheet-f{padding:12px 20px calc(16px + env(safe-area-inset-bottom,0));border-top:1px solid var(--rule)}
+.send{width:100%;height:52px;display:flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:var(--r);background:var(--burg);color:#fff;font-weight:800;font-size:16.5px}
+.send:hover{background:var(--burg-d)}
+.toast{position:fixed;inset-inline:16px;bottom:calc(100px + env(safe-area-inset-bottom,0));margin:0 auto;width:max-content;max-width:calc(100% - 32px);z-index:80;padding:11px 18px;border-radius:var(--r);
+  background:var(--ink);color:#fff;font-weight:600;font-size:14px;opacity:0;transform:translateY(8px);pointer-events:none;transition:.2s}
+.toast.on{opacity:1;transform:none}
+
+/* ---------- شاشات أكبر ---------- */
+@media (min-width:760px){
+  .overlay{align-items:center}
+  .sheet{border-radius:var(--r);max-height:88vh}
+  .row{grid-template-columns:minmax(0,1fr) auto 112px}
+  .row.hasimg{grid-template-columns:46px minmax(0,1fr) auto 112px}
+}
+@media (min-width:980px){
+  body{--hh:72px;--lg:54px}
+  body.scrolled{--hh:54px;--lg:38px}
+  .hero{padding-top:36px}
+  .hero h1{max-width:none}
+  .layout{grid-template-columns:272px minmax(0,640px);justify-content:start}
+  .hero::before{left:-60px;top:-50px;width:210px;height:210px}
+  .layout{display:grid;gap:56px;align-items:start}
+  aside.side{position:sticky;top:calc(var(--hh) + 22px);margin-top:26px;max-height:calc(100vh - var(--hh) - 44px);overflow:auto}
+  .toc:first-child{border-top:1px solid var(--ink)}
+  .subs{display:block;padding:6px 48px 12px 0}
+  .sb{display:flex;justify-content:space-between;gap:14px;width:100%;padding:4px 0;font-size:13.5px;text-align:right}
+  .sb[aria-pressed="true"]{text-decoration:none}
+  main.col{padding-top:0}
+  .hd:first-child{margin-top:26px}
+  .dock{display:none}
+  .steps{max-width:560px;margin-inline:0 auto}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-shopping-cart" viewBox="0 0 24 24"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" /> <path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" /> <circle cx="18" cy="20" r="2" /> <circle cx="8" cy="20" r="2" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" /> <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" /></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol></svg>
+
+<header class="top">
+  <div class="wrap top-in">
+    <button class="brand" id="brand" type="button" aria-label="الصفحة الرئيسية">
+      <img src="data:image/webp;base64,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" alt="شعار الشركة البيطرية أمان">
+      <div><b>الشركة البيطرية أمان</b><span>أدوية ومستلزمات بيطرية — قطاع الصعيد</span></div>
+    </button>
+    <button class="cart-btn" id="cartBtn" type="button" aria-label="السلة — مراجعة الطلب">
+      <svg class="ic"><use href="#i-shopping-cart"/></svg><span class="badge hidden" id="badge">0</span>
+    </button>
+  </div>
+</header>
+
+<nav class="dock" id="dock" aria-label="الأقسام"><div class="dock-in" id="dockIn"></div></nav>
+
+<div class="wrap">
+  <section class="hero">
+    <h1>كل احتياجاتك البيطرية في مكان واحد</h1>
+    <p>تصفح المنتجات، اختر أصنافك، وأرسل طلبك بسهولة.</p>
+  </section>
+
+  <ol class="steps" id="stepper" aria-label="خطوات الطلب"></ol>
+
+  <div class="search" id="searchBox" role="search">
+    <svg class="ic"><use href="#i-search"/></svg>
+    <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="ابحث باسم المنتج أو المادة الفعالة أو الشركة" aria-label="بحث في المنتجات">
+    <button class="clear" id="qx" type="button" aria-label="مسح البحث"><svg class="ic"><use href="#i-x"/></svg>مسح</button>
+  </div>
+
+  <div class="layout">
+    <aside class="side"><nav id="toc" aria-label="أقسام الكتالوج"></nav></aside>
+    <main class="col" id="list" aria-live="polite"></main>
+  </div>
+
+  <footer class="site">
+    <div class="install hidden" id="install">
+      <button id="installBtn" type="button"><svg class="ic"><use href="#i-download"/></svg>ثبّت الكتالوج كتطبيق على موبايلك</button>
+      <p class="hidden" id="iosHint">من Safari: اضغط زر المشاركة (المربع اللي فيه سهم لفوق) واختار «إضافة إلى الشاشة الرئيسية».</p>
+    </div>
+    <strong>أمانة · جودة · ضمان</strong>
+    <div id="foot">الأسعار بالجنيه المصري وقابلة للتغيير</div>
+  </footer>
+</div>
+
+<div class="cartbar" id="cartbar">
+  <div class="wrap in">
+    <div class="sum"><small id="cartN"></small><b id="cartT"></b></div>
+    <button class="cta" id="review" type="button">مراجعة الطلب</button>
+  </div>
+</div>
+
+<div class="overlay" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovT">
+  <div class="sheet">
+    <div class="sheet-h"><h2 id="ovT">مراجعة الطلب</h2><button class="x" id="ovX" type="button" aria-label="إغلاق"><svg class="ic"><use href="#i-x"/></svg>إغلاق</button></div>
+    <ol class="steps" id="stepper2" aria-label="خطوات الطلب"></ol>
+    <div class="sheet-b">
+      <div id="lines"></div>
+      <div class="total"><span>الإجمالي <span class="cnt" id="ovCount"></span></span><b id="ovTotal"></b></div>
+      <p class="note hidden" id="askNote">الأصناف المكتوب عليها «السعر عند الطلب» مش داخلة في الإجمالي، وهنأكد سعرها معاك على واتساب.</p>
+      <div class="form">
+        <div class="field" id="fN"><label for="nm">الاسم</label><input id="nm" autocomplete="name" placeholder="اسمك أو اسم المزرعة / الصيدلية"><div class="err">اكتب اسمك</div></div>
+        <div class="field" id="fP"><label for="ph">رقم الموبايل</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr" style="text-align:right"><div class="err">اكتب رقم موبايل صحيح (11 رقم يبدأ بـ 01)</div></div>
+        <div class="field" id="fA"><label for="ad">العنوان</label><textarea id="ad" autocomplete="street-address" placeholder="المحافظة · المركز · القرية أو الشارع · علامة مميزة"></textarea><div class="err">اكتب العنوان عشان نوصلك الطلب</div></div>
+      </div>
+    </div>
+    <div class="sheet-f">
+      <button class="send" id="send" type="button"><svg class="ic"><use href="#i-message-circle"/></svg>إرسال الطلب عبر واتساب</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ============ إعدادات الصفحة (عدّل هنا فقط) ============ */
+const CONFIG = {
+  WHATSAPP_NUMBER: "201110211139",   // رقم واتساب أمان (بصيغة دولية)
+  SHEET_CSV_URL:  "https://docs.google.com/spreadsheets/d/e/2PACX-1vSv60h1mqen2NJ-gwK3WSbyxgig6FSa98q4glNSgTk2-I1rzmQmKjdNGnhzlptcVw/pub?gid=1583129066&single=true&output=csv",    // رابط تبويب Public المنشور (CSV)
+  COMPANY: "الشركة البيطرية أمان",
+  ADDRESS: "",           // عنوان الشركة (اختياري، بيظهر في آخر الصفحة)
+  SNAPSHOT_DATE: "29/11/2026"
+};
+/* نسخة احتياطية من الأسعار (تتبدّل تلقائيًا بالأسعار الحية من الشيت لما SHEET_CSV_URL يتحط) */
+const SNAPSHOT = [["أدوية بيطرية","د. حسام خفاجي","امينوماكس","",420,""],["أدوية بيطرية","د. حسام خفاجي","بيوجارليك","",275,""],["أدوية بيطرية","د. حسام خفاجي","سنت تكس","",310,""],["أدوية بيطرية","د. حسام خفاجي","متروكير","",195,""],["أدوية بيطرية","د. حسام خفاجي","الكتروسي بلس","",350,""],["أدوية بيطرية","د. حسام خفاجي","ميجا اويل","",14,""],["أدوية بيطرية","د. حسام خفاجي","فيروم","",395,""],["أدوية بيطرية","د. حسام خفاجي","فيتا داي كلازو","",365,""],["أدوية بيطرية","د. حسام خفاجي","انرو سول","",420,""],["أدوية بيطرية","د. حسام خفاجي","سالساليك فيتا سي","",275,""],["أدوية بيطرية","د. حسام خفاجي","ديفلوفلور","",330,""],["أدوية بيطرية","د. حسام خفاجي","كولي برو","",280,""],["أدوية بيطرية","د. حسام خفاجي","ISO REN PLUS","غسيل كلوي ودعم الكبد",16,""],["أدوية بيطرية","د. حسام خفاجي","G-PROM","منشط نمو وزيادة وزن",20,""],["أدوية بيطرية","د. حسام خفاجي","ISO TOX","مضاد سموم",16,""],["أدوية بيطرية","د. حسام خفاجي","U.B COX","مضاد كوكسيديا واسع المدى",25,""],["أدوية بيطرية","د. حسام خفاجي","NUTRI VET","رافع مناعة ومنشط فيروسي",20,""],["أدوية بيطرية","د. حسام خفاجي","VALUE PHOS","أملاح معدنية سائلة",13,""],["أدوية بيطرية","د. حسام خفاجي","DIFLO FLOR","مضاد حيوي واسع المدى",35,""],["أدوية بيطرية","د. حسام خفاجي","MEGA TOM PLUS","مضاد مناعي ونمو",16,""],["أدوية بيطرية","د. حسام خفاجي","FLO NIL","موسع شعب",16,""],["أدوية بيطرية","د. حسام خفاجي","VIT AD3E","فيتامينات AD3E",13,""],["أدوية بيطرية","د. حسام خفاجي","MET ROLE","مضاد حيوي ومضاد بكتيري",18,""],["أدوية بيطرية","د. حسام خفاجي","V-SIELEN","هـ سيلينيوم مضاد أكسدة وحماية",14,""],["أدوية بيطرية","د. طارق صبح","مالتي فايتمين","",195,""],["أدوية بيطرية","د. طارق صبح","ديكسجان","",290,""],["أدوية بيطرية","د. طارق صبح","ليفا برو","",195,""],["أدوية بيطرية","د. طارق صبح","اكوا بليكس 100 سم","",79,""],["أدوية بيطرية","د. عامر راغب","اينروكس 100 مل","شراب دواجن",24,""],["أدوية بيطرية","د. عامر راغب","تلمنيكس 100مل","",21,""],["أدوية بيطرية","د. عامر راغب","مينتولوكس 100مل","",18,""],["أدوية بيطرية","د. عامر راغب","توب اميون 100 مل","",20,""],["أدوية بيطرية","د. عامر راغب","توكس فري 100مل","",18,""],["أدوية بيطرية","د. عامر راغب","اكس ستريس 100 مل","",16,""],["أدوية بيطرية","د. عامر راغب","ليفربليكس 100مل","",20,""],["أدوية بيطرية","د. عامر راغب","امبروكوكس 100مل","",27,""],["أدوية بيطرية","د. عامر راغب","كود ليفر 100مل","",20,""],["أدوية بيطرية","د. عامر راغب","بيوفلاجيل 100مل","",23,""],["أدوية بيطرية","د. عامر راغب","جرو فوس 100مل","",14,""],["أدوية بيطرية","د. عامر راغب","جرو ماكس 100مل","",19,""],["أدوية بيطرية","د. عامر راغب","هيبا رينال لتر","",250,""],["أدوية بيطرية","د. عامر راغب","فيتابيوتك","",270,""],["أدوية بيطرية","د. عامر راغب","توكس كلير","",270,""],["أدوية بيطرية","د. عامر راغب","فينتولين","",210,""],["أدوية بيطرية","د. عامر راغب","فيتروكس 100 مل","",17,""],["أدوية بيطرية","د. عامر راغب","ارثرومايسن","",340,""],["أدوية بيطرية","د. عامر راغب","اينروكس 100مل","حقن لارج",230,""],["أدوية بيطرية","د. عامر راغب","جارليك بلس","",16,""],["أدوية بيطرية","د. عامر راغب","كولستين","",220,""],["أدوية بيطرية","د. عامر راغب","بوفر","",1200,""],["أدوية بيطرية","د. عامر راغب","سيجما فلور","",17,""],["أدوية بيطرية","د. عامر راغب","ايج ماكس","",20,""],["أدوية بيطرية","د. عامر راغب","فانج ستوب","",43,""],["أدوية بيطرية","د. عامر راغب","نيوديارستين","",27,""],["أدوية بيطرية","د. عامر راغب","جي جروث","",15,""],["أدوية بيطرية","د. محمود أبو دبش","توكس كلير بلس","",450,""],["أدوية بيطرية","د. محمود أبو دبش","توكس كلير","",300,""],["أدوية بيطرية","د. محمود أبو دبش","سوبر اوليجو","",150,""],["أدوية بيطرية","د. محمود أبو دبش","كولي تريكس","كولستين",350,""],["أدوية بيطرية","د. محمود أبو دبش","كولي اوت","",400,""],["أدوية بيطرية","د. محمود أبو دبش","كوكس بلس","",550,""],["أدوية بيطرية","د. محمود أبو دبش","ريسبوكلير","",400,""],["أدوية بيطرية","2M GROUP","ا د 3 ه ماكس 120 مل","فيتامينات",15,""],["أدوية بيطرية","2M GROUP","ماكس مينرال 120 مل","املاح",15,""],["أدوية بيطرية","2M GROUP","أي ماكس 120 مل","ه سيلينيوم",15,""],["أدوية بيطرية","2M GROUP","الترا جروث 120 مل","منشط نمو",20,""],["أدوية بيطرية","2M GROUP","فيتا ماكس 120 مل","منشط نمو",20,""],["أدوية بيطرية","2M GROUP","هيت فري 120 مل","إجهاد حراري",20,""],["أدوية بيطرية","2M GROUP","ماكسونار 120 مل","مضاد سموم",20,""],["أدوية بيطرية","2M GROUP","ال ك بيور","غسيل ومنشط",20,""],["أدوية بيطرية","2M GROUP","مينيرا ماكس 120 مل","إفتراس",20,""],["أدوية بيطرية","2M GROUP","جارلي منت 120 مل","رافع مناعة",21,""],["أدوية بيطرية","2M GROUP","ماكس فينت 120 مل","موسع شعب",22,""],["أدوية بيطرية","2M GROUP","ماكس زول 120 مل","كولسترديا",22,""],["أدوية بيطرية","2M GROUP","ماكس كوكسي فيت","كوكسيديا",22,""],["أدوية بيطرية","2M GROUP","ريسيتوفي 120 مل","رافع مناعة",22,""],["أدوية بيطرية","2M GROUP","إي ماكس 1 لتر","ه سيلينيوم",128,""],["أدوية بيطرية","2M GROUP","إكسترا سيل 1ك","مضاد سموم",58,""],["أدوية بيطرية","2M GROUP","كونفيرت 1ك","بريمكس تسمين",93,""],["أدوية بيطرية","2M GROUP","سوبر ك 3 بودرة 1ك","",415,""],["أدوية بيطرية","2M GROUP","سوبر ك 3 سائل 1لتر","",375,""],["أدوية بيطرية","2M GROUP","هيت فري 1ك","",250,""],["أدوية بيطرية","2M GROUP","سوبر يست 1ك","",70,""],["أدوية بيطرية","2M GROUP","دايري لاكت 5ك","بريمكس حلاب",407,""],["أدوية بيطرية","2M GROUP","امبرول 20%","فيدرويل",365,""],["أدوية بيطرية","2M GROUP","جاستروجارد 500 مل","",350,""],["أدوية بيطرية","2M GROUP","كلازوفورت 500 مل","",390,""],["أدوية بيطرية","2M GROUP","بايوفنت 1لتر","موسع شعب",620,""],["أدوية بيطرية","2M GROUP","ب ك كولين 1لتر","",250,""],["أدوية بيطرية","2M GROUP","امينوزيم 1/2 لتر","",400,""],["أدوية بيطرية","2M GROUP","تلمي كوزين 1/4 لتر","",370,""],["أدوية بيطرية","2M GROUP","امبرول ايفا ٢٠٪ كيلو","",750,""],["أدوية بيطرية","2M GROUP","فيترولاكتام اموكس ٢٠٪ نص كيلو","",350,""],["أدوية بيطرية","2M GROUP","ديتوكس كيروفيت سموم","",180,""],["أدوية بيطرية","2M GROUP","تلمى ايفا ربع لتر","",275,""],["أدوية بيطرية","2M GROUP","تلمى ايفا لتر","",1200,""],["أدوية بيطرية","2M GROUP","فلاجوميسين غسيل كلى لتر","",325,""],["أدوية بيطرية","2M GROUP","ايفوبان منشط كبد","",390,""],["أدوية بيطرية","2M GROUP","مينتوفان غنام موسع شعب لتر","",475,""],["أدوية بيطرية","2M GROUP","فلوروجين ايفا لتر","فلورفينيكول",600,""],["أدوية بيطرية","2M GROUP","ا.د.٣ هـ ركسال لتر","نظيف جدا",250,""],["أدوية بيطرية","2M GROUP","سيفوتاكس ٢ جرام ايفا","",45,""],["أدوية بيطرية","2M GROUP","دوكسى كيروفيثت","",575,""],["أدوية بيطرية","2M GROUP","اريثوفان","",580,""],["مستلزمات PETS (كلاب وقطط)","رمل وليتر بوكس وأقفاص","رمل اوزي 5 لتر","",200,""],["مستلزمات PETS (كلاب وقطط)","رمل وليتر بوكس وأقفاص","رمل اوزي بريميم","",280,""],["مستلزمات PETS (كلاب وقطط)","رمل وليتر بوكس وأقفاص","قفص قطط بيور","",175,""],["مستلزمات PETS (كلاب وقطط)","رمل وليتر بوكس وأقفاص","ليتر بوكس","",95,""],["مستلزمات PETS (كلاب وقطط)","أغذية","كانز ريتش","",48,""],["مستلزمات PETS (كلاب وقطط)","أغذية","كات شو","",525,""],["مستلزمات PETS (كلاب وقطط)","أغذية","دراي فود كلاب 1 ك OMNI GUARD","",75,""],["مستلزمات PETS (كلاب وقطط)","أغذية","دراي فود قطط ك OMNI GUARD","",80,""],["مستلزمات PETS (كلاب وقطط)","أغذية","دراي فود كلاب 1 ك","",100,""],["مستلزمات PETS (كلاب وقطط)","أغذية","دراي فود بايتس 1 ك","",100,""],["مستلزمات PETS (كلاب وقطط)","أغذية","دراي فود كلاب 10ك","",520,""],["مستلزمات PETS (كلاب وقطط)","أغذية","دراي فود بايتس 10ك","",475,""],["مستلزمات PETS (كلاب وقطط)","إكسسوارات وأدوات","قصافه","",40,""],["مستلزمات PETS (كلاب وقطط)","إكسسوارات وأدوات","قصافة برو","",60,""],["مستلزمات PETS (كلاب وقطط)","إكسسوارات وأدوات","مسدس بيل جن","اعطاء حبوب من الفم",60,""],["مستلزمات PETS (كلاب وقطط)","إكسسوارات وأدوات","جاروف","",12,""],["مستلزمات PETS (كلاب وقطط)","إكسسوارات وأدوات","فرش للشعر","",30,""],["مستلزمات PETS (كلاب وقطط)","أدوية ووقاية","بورو-بيت قطط علبة 5 امبول","وقايه من الديدان",185,""],["مستلزمات PETS (كلاب وقطط)","أدوية ووقاية","دورنتال","",110,""],["مستلزمات PETS (كلاب وقطط)","أدوية ووقاية","برافيلام","",35,""],["مستلزمات PETS (كلاب وقطط)","أدوية ووقاية","دروبرز","",125,""],["مستلزمات PETS (كلاب وقطط)","أدوية ووقاية","ورم اكس قطط 12 قرص","",300,""],["مستلزمات PETS (كلاب وقطط)","أدوية ووقاية","ورم اكس كلاب 12 قرص","",250,""],["مستلزمات PETS (كلاب وقطط)","شامبو وبخاخات","بخاخ اومنى جارد 125 مل","",110,""],["مستلزمات PETS (كلاب وقطط)","شامبو وبخاخات","بخاخ اومنى جارد 30 مل","",55,""],["مستلزمات PETS (كلاب وقطط)","شامبو وبخاخات","شامبو اومني جارد 250مل","",110,""],["مستلزمات PETS (كلاب وقطط)","شامبو وبخاخات","شامبو اومني جارد 80مل","",59,""],["مستلزمات مزارع ودواجن","سقايات ومشروب","سقايه نص لتر عاده","",9,""],["مستلزمات مزارع ودواجن","سقايات ومشروب","سقايه نص لتر بيور","",10,""],["مستلزمات مزارع ودواجن","سقايات ومشروب","سقايه 2 لتر عاده","",11,""],["مستلزمات مزارع ودواجن","سقايات ومشروب","سقايه 2 لتر بيور","",13,""],["مستلزمات مزارع ودواجن","سقايات ومشروب","سقايه 4 لتر عاده","",21,""],["مستلزمات مزارع ودواجن","سقايات ومشروب","سقايه 4 لتر بيور","",25,""],["مستلزمات مزارع ودواجن","سقايات ومشروب","سقايه 8 لتر عاده","",30,""],["مستلزمات مزارع ودواجن","سقايات ومشروب","سقايه 8 لتر بيور","",38,""],["مستلزمات مزارع ودواجن","سقايات ومشروب","سقايه لتر مخروطي بيور س","",15,""],["مستلزمات مزارع ودواجن","سقايات ومشروب","سقايه لتر ونص مخروطي بيور","",20,""],["مستلزمات مزارع ودواجن","سقايات ومشروب","سقايه مخروطي 4 لتر عاده س","",25,""],["مستلزمات مزارع ودواجن","سقايات ومشروب","سقايه مخروطي 4 لتر بيور","",32,""],["مستلزمات مزارع ودواجن","سقايات ومشروب","سقايه مخروطي 6 لتر بيور","",49,""],["مستلزمات مزارع ودواجن","سقايات ومشروب","مانع رضاعه","",38,""],["مستلزمات مزارع ودواجن","سقايات ومشروب","حامل سقايه 4 لتر بيور","",17,""],["مستلزمات مزارع ودواجن","سقايات ومشروب","حامل سقايه 8 لتر بيور","",20,""],["مستلزمات مزارع ودواجن","سقايات ومشروب","بزازه رضاعة تركى 1 لتر","",90,""],["مستلزمات مزارع ودواجن","سقايات ومشروب","قطاره 30 سم","",1.85,""],["مستلزمات مزارع ودواجن","سقايات ومشروب","قطاره 20 سم","",1.95,""],["مستلزمات مزارع ودواجن","سقايات ومشروب","قطاره 15 سم","",1.4,""],["مستلزمات مزارع ودواجن","سقايات ومشروب","قطاره 10 سم","",1.25,""],["مستلزمات مزارع ودواجن","سقايات ومشروب","الهندسيه سقايه 2 لتر عاده","",17,""],["مستلزمات مزارع ودواجن","سقايات ومشروب","الهندسيه سقايه 2 لتر بيور","",20,""],["مستلزمات مزارع ودواجن","سقايات ومشروب","الهندسيه سقايه 4 لتر عاده","",33,""],["مستلزمات مزارع ودواجن","سقايات ومشروب","الهندسيه سقايه 4 لتر بيور","",35,""],["مستلزمات مزارع ودواجن","سقايات ومشروب","الهندسيه سقايه 8 لتر عاده","",47,""],["مستلزمات مزارع ودواجن","سقايات ومشروب","الهندسيه سقايه 8 لتر بيور","",51,""],["مستلزمات مزارع ودواجن","سقايات ومشروب","الهندسيه سقايه فراشه 4 لتر لوك","",37,""],["مستلزمات مزارع ودواجن","سقايات ومشروب","الهندسيه سقايه 6 لتر لوك","",50,""],["مستلزمات مزارع ودواجن","سقايات ومشروب","الهندسيه سقايه فراشة 11 لتر لوك","",85,""],["مستلزمات مزارع ودواجن","سقايات ومشروب","سقاية حمام 1.5 لتر خزان شبيه المستورد","",31,""],["مستلزمات مزارع ودواجن","سقايات ومشروب","سقايه حمام 3 لتر","",39,""],["مستلزمات مزارع ودواجن","سقايات ومشروب","سقايه حمام 8 لتر","",82,""],["مستلزمات مزارع ودواجن","أقفاص وأطباق وأرضيات","قفص كتاكيت الوادى 100 محسن","",120,""],["مستلزمات مزارع ودواجن","أقفاص وأطباق وأرضيات","قفص الوادي بيور 100 كتكوت","",175,""],["مستلزمات مزارع ودواجن","أقفاص وأطباق وأرضيات","طبق تحضين بيور","",21,""],["مستلزمات مزارع ودواجن","أقفاص وأطباق وأرضيات","طبق تحضين عاده","",11,""],["مستلزمات مزارع ودواجن","أقفاص وأطباق وأرضيات","ارضيه مزارع بلاستيك","",150,""],["مستلزمات مزارع ودواجن","أقفاص وأطباق وأرضيات","بطاريه 2 دور بلاستيك تقيل","",725,""],["مستلزمات مزارع ودواجن","أقفاص وأطباق وأرضيات","درج سبله 60*60 متين","",37.5,""],["مستلزمات مزارع ودواجن","أقفاص وأطباق وأرضيات","درج سبله 58*95 متين","",58,""],["مستلزمات مزارع ودواجن","أقفاص وأطباق وأرضيات","خلية 1م*1م*10","","ASK",""],["مستلزمات مزارع ودواجن","أقفاص وأطباق وأرضيات","خلية 1م*1م*15","","ASK",""],["مستلزمات مزارع ودواجن","علافات","غلافه فراشه 2 ك ابيض بيور","",19,""],["مستلزمات مزارع ودواجن","علافات","علافه فراشه 2 ك الوان بيور","",19,""],["مستلزمات مزارع ودواجن","علافات","علافه فراشه 2 ك الوان عادة","",17,""],["مستلزمات مزارع ودواجن","علافات","علافه فراشه 4 ك ابيض بيور","",31,""],["مستلزمات مزارع ودواجن","علافات","علافه فراشه 4 ك الوان عادة","",28,""],["مستلزمات مزارع ودواجن","علافات","علافه بلاستيك 1 متر","",27,""],["مستلزمات مزارع ودواجن","علافات","علافه نص متر بيور","",25,""],["مستلزمات مزارع ودواجن","علافات","علافه صاج بيبي","",12,""],["مستلزمات مزارع ودواجن","علافات","علافه صاج وسط القائد","",15,""],["مستلزمات مزارع ودواجن","علافات","علافه صاج مشرشر محمل","",37.5,""],["مستلزمات مزارع ودواجن","علافات","علافه صاج امهات","",65,""],["مستلزمات مزارع ودواجن","علافات","الهندسيه علافه فراشه 2 ك لوك","",25,""],["مستلزمات مزارع ودواجن","علافات","الهندسيه علافه فراشه 4 ك لوك","",42,""],["مستلزمات مزارع ودواجن","علافات","الهندسيه علافه فراشه 6 ك لوك","",64,""],["مستلزمات مزارع ودواجن","علافات","الهندسيه علافه فراشه 12 ك عمود بلاستيك","",140,""],["مستلزمات مزارع ودواجن","علافات","علافه صاج برميليه","",65,""],["مستلزمات مزارع ودواجن","علافات","علافه فراشه 8 ك ابيض بيور","",57,""],["مستلزمات مزارع ودواجن","مستلزمات أخرى","بخاخ رش 2 لتر صيني","",115,""],["مستلزمات مزارع ودواجن","مستلزمات أخرى","بخاخ نمل وصراصير","",28,""],["مستلزمات مزارع ودواجن","مستلزمات أخرى","بخاخ قراد وفاش","",28,""],["مستلزمات مزارع ودواجن","مستلزمات أخرى","مغناطيس بلع مواشي","",34,""],["مستلزمات مزارع ودواجن","مستلزمات أخرى","تيت بوجيه غنم","",12,""],["مستلزمات مزارع ودواجن","مستلزمات أخرى","تحديق حمام 1 ك","",12,""],["مستلزمات مزارع ودواجن","مستلزمات أخرى","تحديق حمام 2.5 ك","",29,""],["مستلزمات مزارع ودواجن","مستلزمات أخرى","تحديق حمام 5 ك","",59,""],["مستلزمات مزارع ودواجن","مستلزمات أخرى","صدف","",13,""],["مستلزمات مزارع ودواجن","مستلزمات أخرى","بديل نشاره (ايكوشيلد)","",100,""],["مستلزمات مزارع ودواجن","فوارغ","فوارغ 10 سم الكيس (200)","",125,""],["مستلزمات مزارع ودواجن","فوارغ","فوارغ 15 سم الكيس (200)","",140,""],["مستلزمات مزارع ودواجن","فوارغ","فوارغ 30 سم الكيس (200)","",180,""],["مستلزمات مزارع ودواجن","فوارغ","فوارغ 50 سم الكيس (100)","",165,""],["مستلزمات مزارع ودواجن","فوارغ","فوارغ 100 سم الكيس (100)","",185,""],["مستلزمات مزارع ودواجن","أسلاك","لفة سلك تحضين ضيق 1*20م س","",350,""],["مستلزمات مزارع ودواجن","أسلاك","لفة سلك تسمين واسع 1*30م س","",700,""],["مستلزمات مزارع ودواجن","أسلاك","لفة سلك تحضين ضيق 1*20م ق","",430,""],["مستلزمات مزارع ودواجن","أسلاك","لفة سلك تسمين واسع 1*30م ق","",790,""],["مستلزمات مزارع ودواجن","أسلاك","متر سلك تحضين س","",25,""],["مستلزمات مزارع ودواجن","أسلاك","متر سلك واسع س","",30,""],["مستلزمات مزارع ودواجن","تدفئة وتهوية وكهرباء","دفايه قصعه كبيره بمحبس","",230,""],["مستلزمات مزارع ودواجن","تدفئة وتهوية وكهرباء","دفايه قصعه كبيره بدون محبس","",230,""],["مستلزمات مزارع ودواجن","تدفئة وتهوية وكهرباء","دفايه 250 وات","",115,""],["مستلزمات مزارع ودواجن","تدفئة وتهوية وكهرباء","دفايه 500 وات","",165,""],["مستلزمات مزارع ودواجن","تدفئة وتهوية وكهرباء","شفاط 70","","ASK",""],["مستلزمات مزارع ودواجن","تدفئة وتهوية وكهرباء","شفاط 61","","ASK",""],["مستلزمات مزارع ودواجن","تدفئة وتهوية وكهرباء","شفاط 58","","ASK",""],["مستلزمات مزارع ودواجن","تدفئة وتهوية وكهرباء","شفاط 52","","ASK",""],["مستلزمات مزارع ودواجن","تدفئة وتهوية وكهرباء","شفاط 44.5","","ASK",""],["مستلزمات مزارع ودواجن","تدفئة وتهوية وكهرباء","شفاط 38","","ASK",""],["مستلزمات مزارع ودواجن","تدفئة وتهوية وكهرباء","شفاط 30","","ASK",""],["مستلزمات مزارع ودواجن","تدفئة وتهوية وكهرباء","غاطس 130 وات","","ASK",""],["مستلزمات مزارع ودواجن","تدفئة وتهوية وكهرباء","لوحة 2 مرحله","","ASK",""],["مستلزمات مزارع ودواجن","تدفئة وتهوية وكهرباء","دفاية 100 وات","",95,""],["أدوات بيطرية وجراحية","سرنجات","سرنجه 3 سم بشري","",1.6,""],["أدوات بيطرية وجراحية","سرنجات","سرنجه 3 سم بيطري","",1.8,""],["أدوات بيطرية وجراحية","سرنجات","سرنجه 5 سم بشري","",1.95,""],["أدوات بيطرية وجراحية","سرنجات","سرنجه 5 سم بيطري","",2,""],["أدوات بيطرية وجراحية","سرنجات","سرنجه 10 سم بيطري","",3,""],["أدوات بيطرية وجراحية","سرنجات","سرنجه 20 سم بيطري","",5,""],["أدوات بيطرية وجراحية","سرنجات","سرنجه 50 سم حقن","",10,""],["أدوات بيطرية وجراحية","سرنجات","سرنجه 50 سم تجريع","",10,""],["أدوات بيطرية وجراحية","سرنجات","سرنجه فايبر 5 سم","",115,""],["أدوات بيطرية وجراحية","سرنجات","سرنجه فايبر 10 سم","",115,""],["أدوات بيطرية وجراحية","سرنجات","سرنجه فايبر 20 سم","",115,""],["أدوات بيطرية وجراحية","أسنان وإبر","سن دواجن عمر كبير","",75,""],["أدوات بيطرية وجراحية","أسنان وإبر","سن لارج بلاستيك وريد ابيض طويل","",75,""],["أدوات بيطرية وجراحية","أسنان وإبر","سن لارج بلاستيك احمر عضل قصير","",75,""],["أدوات بيطرية وجراحية","أسنان وإبر","سن لارج بلاستيك احمر عضل طويل","",75,""],["أدوات بيطرية وجراحية","أسنان وإبر","سيفون معدن","",19,""],["أدوات بيطرية وجراحية","أسنان وإبر","سن معدن مقاس 1/2 *16","",60,""],["أدوات بيطرية وجراحية","أسنان وإبر","سن معدن مقاس 3/4 *16","",60,""],["أدوات بيطرية وجراحية","أسنان وإبر","سن معدن مقاس 1","",60,""],["أدوات بيطرية وجراحية","أسنان وإبر","سن بلاستيك وسط الكيس (100)","",60,""],["أدوات بيطرية وجراحية","ترمومترات","ترمومتر حراره ورطوبه ديجيتال بدون مرتجع","",220,""],["أدوات بيطرية وجراحية","ترمومترات","ترمومتر مواشي ديجيتال","",43,""],["أدوات بيطرية وجراحية","ترمومترات","ترمومتر حراره كبير","",22,""],["أدوات بيطرية وجراحية","ترمومترات","ترمومتر حراره صغير","",12,""],["أدوات بيطرية وجراحية","ترمومترات","ترمومتر حراره ورطوبه","",34,""],["أدوات بيطرية وجراحية","مسدسات حقن وتجريع","مسدس حقن اتوماتيك دواجن نصف سم","",775,""],["أدوات بيطرية وجراحية","مسدسات حقن وتجريع","مسدس حقن اتوماتيك دواجن 1 سم","",1320,""],["أدوات بيطرية وجراحية","مسدسات حقن وتجريع","مسدس تجريع اتوماتيك 50 سم","",1550,""],["أدوات بيطرية وجراحية","قفازات","جوانتي بلاستيك خفيف","",3.5,""],["أدوات بيطرية وجراحية","قفازات","جوانتي بلاستيك وسط الكيس (40)","",6.5,""],["أدوات بيطرية وجراحية","قفازات","جوانتي بلاستيك وسط (100)","",9.5,""],["أدوات بيطرية وجراحية","قفازات","جوانتي بلاستيك تقيل","",12,""],["أدوات بيطرية وجراحية","موازين","ميزان 7 ك","",150,""],["أدوات بيطرية وجراحية","موازين","ميزان ماركت 20 ك","",1100,""],["أدوات بيطرية وجراحية","موازين","ميزان 40 ك البركة ضد الكسر","",1040,""],["أدوات بيطرية وجراحية","موازين","ميزان 60 ك","",1550,""],["أدوات بيطرية وجراحية","موازين","ميزان 400 ك","",1800,""],["أدوات بيطرية وجراحية","خيوط وأدوات جراحية","بكر خيط جراحى مقاس صغير","",300,""],["أدوات بيطرية وجراحية","خيوط وأدوات جراحية","بكر خيط مقاس 1","",300,""],["أدوات بيطرية وجراحية","خيوط وأدوات جراحية","بكر خيط مقاس 2","",300,""],["أدوات بيطرية وجراحية","خيوط وأدوات جراحية","سلاح مشرط","",450,""],["أدوات بيطرية وجراحية","خيوط وأدوات جراحية","يد مشرط استانلس","",130,""],["أدوات بيطرية وجراحية","خيوط وأدوات جراحية","ابر خياطه راوند","",120,""],["أدوات بيطرية وجراحية","خيوط وأدوات جراحية","مقص بلانت بلانت 20 سم مستقيم","",320,""],["أدوات بيطرية وجراحية","خيوط وأدوات جراحية","مقص شارب بلانت 20 سم مستقيم","",320,""],["أدوات بيطرية وجراحية","خيوط وأدوات جراحية","ماسك شريان 20 سم","",510,""],["أدوات بيطرية وجراحية","خيوط وأدوات جراحية","ماسك شريان 16 سم","",360,""],["أدوات بيطرية وجراحية","خيوط وأدوات جراحية","ماسك ابر عادى 20 سم","",310,""],["أدوات بيطرية وجراحية","خيوط وأدوات جراحية","ماسك ابر بسوستة","",610,""],["أدوات بيطرية وجراحية","خيوط وأدوات جراحية","فليسا خياطه 18سم","",310,""],["أدوات بيطرية وجراحية","خيوط وأدوات جراحية","فليسا خياطه 23 سم","",360,""],["أدوات بيطرية وجراحية","خيوط وأدوات جراحية","خطاف ولادة حاد 9 سم","",260,""],["أدوات بيطرية وجراحية","خيوط وأدوات جراحية","خطاف ولادة غير حاد 9 سم","",260,""],["أدوات بيطرية وجراحية","خيوط وأدوات جراحية","قسطرة رحم نحاس","",90,""]];
+/* ======================================================== */
+
+const ic=(n)=>`<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const $=(id)=>document.getElementById(id);
+const pad=(n)=>String(n).padStart(2,"0");
+const esc=(s)=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=(n)=>Number(n).toLocaleString("en-US",{maximumFractionDigits:2});
+const toLatin=(s)=>String(s).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+const norm=(s)=>toLatin(String(s)).toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/\s+/g," ").trim();
+
+let items=[], mains=[], cart={};
+let state={sub:"*", q:"", step:1};
+
+/* ---------- data ---------- */
+function build(rows){
+  items=rows.map((r,i)=>({
+    idx:i, main:r[0], sub:r[1]||"", name:r[2], desc:r[3]||"",
+    price:(typeof r[4]==="number")?r[4]:null, ask:(typeof r[4]!=="number"), sale:/^(نعم|yes|1|تخفيض)$/i.test(String(r[5]||"").trim()),
+    img:/^https?:\/\//i.test(String(r[6]||"").trim())?String(r[6]).trim():"",
+    key:[r[0],r[1],r[2],r[3]].join("|"), hay:norm([r[0],r[1],r[2],r[3]].join(" "))
+  }));
+  mains=[]; items.forEach(it=>{ let m=mains.find(x=>x.name===it.main); if(!m){m={name:it.main,subs:[],count:0}; mains.push(m)}
+    m.count++; if(it.sub && !m.subs.find(s=>s.name===it.sub)) m.subs.push({name:it.sub,count:0}); });
+  items.forEach(it=>{ const m=mains.find(x=>x.name===it.main); const s=m.subs.find(x=>x.name===it.sub); if(s) s.count++; });
+  const keys=new Set(items.map(i=>i.key)); Object.keys(cart).forEach(k=>{ if(!keys.has(k)) delete cart[k]; });
+}
+function parseCSV(t){
+  const rows=[]; let row=[],f="",q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){ if(c==='"'){ if(t[i+1]==='"'){f+='"';i++} else q=false } else f+=c }
+    else if(c==='"') q=true; else if(c===','){row.push(f);f=""}
+    else if(c==='\n'||c==='\r'){ if(c==='\r'&&t[i+1]==='\n')i++; row.push(f);rows.push(row);row=[];f="" }
+    else f+=c }
+  if(f!==""||row.length){row.push(f);rows.push(row)}
+  return rows;
+}
+/* يقرا الأرقام سواء بفواصل عربية (٫ ٬) أو إنجليزية، وبأرقام عربية أو لاتينية */
+function toNum(raw){
+  const s=toLatin(raw).replace(/[\u066C\u060C,\s]/g,"").replace(/\u066B/g,".");
+  return /^-?\d+(\.\d+)?$/.test(s)?parseFloat(s):null;
+}
+function fromCSV(text){
+  const out=[];
+  parseCSV(text).slice(1).forEach(r=>{
+    const main=(r[0]||"").trim(), name=(r[2]||"").trim(), raw=(r[4]||"").trim();
+    if(!main||!name||!raw) return;
+    const n=toNum(raw);
+    out.push([main,(r[1]||"").trim(),name,(r[3]||"").trim(), n===null?(/عند الطلب/.test(raw)?"ASK":null):n, (r[5]||"").trim(), (r[6]||"").trim()]);
+  });
+  return out.filter(r=>r[4]!==null);
+}
+async function loadLive(){
+  if(!CONFIG.SHEET_CSV_URL) return;
+  try{
+    const u=CONFIG.SHEET_CSV_URL+(CONFIG.SHEET_CSV_URL.includes("?")?"&":"?")+"t="+Date.now();
+    const res=await fetch(u,{cache:"no-store"}); if(!res.ok) throw 0;
+    const rows=fromCSV(await res.text()); if(rows.length<5) throw 0;
+    build(rows); try{localStorage.setItem("aman_rows_v1",JSON.stringify(rows))}catch(e){}
+    $("foot").textContent="الأسعار محدّثة مباشرة من قايمة الشركة · بالجنيه المصري"; route(); renderCart();
+  }catch(e){ /* نفضل على النسخة المحفوظة */ $("foot").textContent="تعذر تحديث الأسعار دلوقتي — المعروض آخر نسخة محفوظة · بالجنيه المصري"; }
+}
+
+/* ---------- cart ---------- */
+function saveCart(){ try{localStorage.setItem("aman_cart_v1",JSON.stringify(cart))}catch(e){} }
+function setQty(it,q){ q=Math.max(0,Math.min(99999,Math.floor(q)||0)); if(q) cart[it.key]=q; else delete cart[it.key];
+  if(state.step===3) setStep(1);
+  saveCart(); refreshRows(it); renderCart(); if($("ov").classList.contains("on")) renderSheet(); }
+function totals(){ let lines=0,pcs=0,sum=0,ask=0; items.forEach(it=>{const q=cart[it.key]; if(!q) return; lines++; pcs+=q; if(it.ask) ask++; else sum+=q*it.price;}); return {lines,pcs,sum,ask}; }
+function renderCart(){
+  const t=totals();
+  $("cartbar").classList.toggle("on",t.lines>0); document.body.classList.toggle("has-cart",t.lines>0);
+  $("cartN").textContent=t.lines+" صنف · "+fmt(t.pcs)+" قطعة";
+  $("cartT").textContent="الإجمالي: "+fmt(t.sum)+" ج.م"+(t.ask?" + أصناف عند الطلب":"");
+  const b=$("badge"); b.textContent=t.lines; b.classList.toggle("hidden",!t.lines);
+}
+function groupCart(){
+  const groups=[]; items.filter(i=>cart[i.key]).forEach(it=>{ let g=groups.find(x=>x.main===it.main); if(!g){g={main:it.main,items:[],sum:0}; groups.push(g)} g.items.push(it); if(!it.ask) g.sum+=cart[it.key]*it.price; });
+  return groups;
+}
+
+/* ---------- الخطوات ---------- */
+const STEPS=["اختيار الأصناف","مراجعة الطلب","إرسال عبر واتساب"];
+function setStep(n){
+  state.step=n;
+  const h=STEPS.map((s,i)=>{const k=i+1,cl=k<n?"done":k===n?"cur":""; return `<li class="${cl}"${k===n?' aria-current="step"':""}><i class="mk"></i><span class="no">${pad(k)}</span><span class="lb">${s}</span></li>`}).join("");
+  ["stepper","stepper2"].forEach(id=>{ const el=$(id); el.innerHTML=h; el.style.setProperty("--p",n-1); });
+}
+
+/* ---------- views ---------- */
+function ctl(it){
+  const q=cart[it.key]||0;
+  if(!q) return `<button class="add" data-a="add" data-i="${it.idx}" type="button">${ic("plus")}إضافة</button>`;
+  return `<div class="qty"><button data-a="inc" data-i="${it.idx}" type="button" aria-label="زيادة">${ic("plus")}</button><input data-a="qty" data-i="${it.idx}" value="${q}" inputmode="numeric" aria-label="الكمية"><button data-a="dec" data-i="${it.idx}" type="button" aria-label="نقص">${ic("minus")}</button></div>`;
+}
+function row(it,showSub){
+  const price=it.ask?`<div class="pr ask">السعر<br>عند الطلب</div>`:`<div class="pr">${fmt(it.price)}<small>ج.م</small></div>`;
+  const meta=[showSub&&it.sub?it.sub:"",it.desc].filter(Boolean).join(" · ");
+  return `<article class="row${cart[it.key]?" in":""}${it.img?" hasimg":""}" data-row="${it.idx}">${it.img?`<img class="th" loading="lazy" alt="" src="${esc(it.img)}">`:""}<div><h3 class="nm">${esc(it.name)}${it.sale?'<span class="tag">تخفيض</span>':""}</h3>${meta?`<p class="meta">${esc(meta)}</p>`:""}</div>${price}<div class="ctl">${ctl(it)}</div></article>`;
+}
+function refreshRows(it){
+  document.querySelectorAll(`[data-row="${it.idx}"]`).forEach(el=>{ el.classList.toggle("in",!!cart[it.key]); const c=el.querySelector(".ctl"); if(c) c.innerHTML=ctl(it); });
+}
+function mode(){
+  const h=location.hash.replace("#","");
+  if(state.q) return {m:"search"};
+  if(h==="sale") return {m:"sale"};
+  const m=/^m(\d+)$/.exec(h); if(m && mains[+m[1]]) return {m:"cat",i:+m[1]};
+  return {m:"all"};
+}
+function renderToc(md){
+  const sale=items.filter(i=>i.sale).length;
+  let h=`<button class="toc" data-go="all" aria-pressed="${md.m==="all"}" type="button"><span class="mkr"></span><span class="no">00</span><span class="nm">كل المنتجات</span><span class="ct">${items.length}</span></button>`;
+  mains.forEach((m,i)=>{
+    const on=md.m==="cat"&&md.i===i;
+    h+=`<button class="toc" data-main="${i}" aria-pressed="${on}" type="button"><span class="mkr"></span><span class="no">${pad(i+1)}</span><span class="nm">${esc(m.name)}</span><span class="ct">${m.count}</span></button>`;
+    if(on&&m.subs.length>1) h+=`<div class="subs" role="group" aria-label="الأقسام الفرعية">`+[{name:"*",label:"الكل",count:m.count},...m.subs.map(s=>({name:s.name,label:s.name,count:s.count}))].map(s=>`<button class="sb" data-sub="${esc(s.name)}" aria-pressed="${s.name===state.sub}" type="button">${esc(s.label)}<small>${s.count}</small></button>`).join("")+`</div>`;
+  });
+  if(sale) h+=`<button class="toc sale" data-go="sale" aria-pressed="${md.m==="sale"}" type="button"><span class="mkr"></span><span class="no">—</span><span class="nm">تخفيضات</span><span class="ct">${sale}</span></button>`;
+  $("toc").innerHTML=h;
+  const dk=[["all","كل المنتجات",items.length,md.m==="all"],...mains.map((m,i)=>["m"+i,m.name,m.count,md.m==="cat"&&md.i===i])];
+  $("dockIn").innerHTML=dk.map(([k,n,c,on])=>`<button ${k==="all"?'data-go="all"':`data-main="${k.slice(1)}"`} aria-pressed="${on}" type="button">${esc(n)}<small>${c}</small></button>`).join("");
+}
+function groupedRows(list,showSub){
+  const order=[]; list.forEach(i=>{ if(!order.includes(i.sub)) order.push(i.sub) });
+  return order.map(s=>`${s&&order.length>1?`<div class="sh"><span>${esc(s)}</span><span>${list.filter(i=>i.sub===s).length}</span></div>`:""}<div>${list.filter(i=>i.sub===s).map(i=>row(i,showSub&&!(s&&order.length>1))).join("")}</div>`).join("");
+}
+function section(mi,list,showSub){
+  const m=mains[mi];
+  return `<div class="hd"><span class="no">${pad(mi+1)}</span><h2>${esc(m.name)}</h2><span class="ct">${list.length} منتج</span></div>`+groupedRows(list,showSub);
+}
+function route(){
+  const md=mode(); renderToc(md); const c=$("list");
+  if(md.m==="search"){
+    const nq=norm(state.q).split(" "); const r=items.filter(i=>nq.every(w=>i.hay.includes(w)));
+    c.innerHTML=`<div class="hd"><h2>نتائج البحث</h2><span class="ct">${r.length} منتج</span></div>`+(r.length?r.map(i=>row(i,true)).join(""):`<div class="empty"><b>مفيش نتيجة</b>جرّب كلمة تانية أو اسم المادة الفعالة أو الشركة.</div>`);
+  } else if(md.m==="sale"){
+    const r=items.filter(i=>i.sale);
+    c.innerHTML=`<div class="hd"><h2>تخفيضات</h2><span class="ct">${r.length} منتج</span></div>`+r.map(i=>row(i,true)).join("");
+  } else if(md.m==="cat"){
+    const list=items.filter(i=>i.main===mains[md.i].name), shown=state.sub==="*"?list:list.filter(i=>i.sub===state.sub);
+    c.innerHTML=section(md.i,shown,false);
+  } else {
+    c.innerHTML=mains.map((m,i)=>section(i,items.filter(x=>x.main===m.name),false)).join("");
+  }
+}
+function go(h){ if(location.hash.replace("#","")===h) route(); else location.hash=h; }
+function toActive(){
+  const el=document.querySelector('#toc .toc[aria-pressed="true"]'); if(el) el.scrollIntoView({block:"start"});
+}
+
+/* ---------- order sheet ---------- */
+function renderSheet(){
+  const groups=groupCart();
+  if(!groups.length){ closeSheet(); return; }
+  const lineHtml=(it)=>{const q=cart[it.key]; return `<div class="line" data-row="${it.idx}"><div><div class="n">${esc(it.name)}${it.desc?` <span>· ${esc(it.desc)}</span>`:""}</div><div class="lt">${it.ask?"السعر عند الطلب":fmt(q)+" × "+fmt(it.price)+" = "+fmt(q*it.price)+" ج.م"}</div></div><div class="ctl">${ctl(it)}</div><button class="rm" data-a="rm" data-i="${it.idx}" type="button" aria-label="حذف الصنف">${ic("trash-2")}</button></div>`};
+  $("lines").innerHTML=groups.map(g=>`<div class="lh"><span>${esc(g.main)}</span><span>${fmt(g.sum)} ج.م</span></div>`+g.items.map(lineHtml).join("")).join("");
+  const t=totals(); $("ovTotal").textContent=fmt(t.sum)+" ج.م"; $("ovCount").textContent="("+t.lines+" صنف · "+fmt(t.pcs)+" قطعة)"; $("askNote").classList.toggle("hidden",!t.ask);
+}
+function openSheet(){ if(!totals().lines) return; renderSheet(); setStep(2); $("ov").classList.add("on"); document.body.style.overflow="hidden"; }
+function closeSheet(){ $("ov").classList.remove("on"); document.body.style.overflow=""; if(state.step===2) setStep(1); }
+function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("on"); clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.remove("on"),3200); }
+function waNumber(){ let n=toLatin(CONFIG.WHATSAPP_NUMBER).replace(/\D/g,""); if(!n) return ""; if(n.startsWith("00")) n=n.slice(2); if(n.startsWith("0")) n="20"+n.slice(1); return n; }
+function send(){
+  const name=$("nm").value.trim(), phone=toLatin($("ph").value).replace(/[\s-]/g,""), addr=$("ad").value.trim();
+  const okP=/^(\+?20|0)?1[0125]\d{8}$/.test(phone);
+  $("fN").classList.toggle("bad",!name); $("fP").classList.toggle("bad",!okP); $("fA").classList.toggle("bad",!addr);
+  if(!name||!okP||!addr) return;
+  const wa=waNumber(); if(!wa){ toast("رقم الواتساب لسه ما اتحطش في إعدادات الصفحة"); return; }
+  const t=totals(), groups=groupCart(), bar="──────────────", d=new Date().toLocaleDateString("en-GB");
+  const msg=["*طلب جديد — "+CONFIG.COMPANY+" (قطاع الصعيد)*","التاريخ: "+d,"",
+    "الاسم: "+name,"الموبايل: "+phone,"العنوان: "+addr,bar];
+  let n=0;
+  groups.forEach(g=>{
+    msg.push("*"+g.main+"*");
+    g.items.forEach(it=>{ const q=cart[it.key]; n++;
+      msg.push(n+") "+it.name+(it.desc?" ("+it.desc+")":"")+" — "+(it.ask?fmt(q)+" × السعر عند الطلب":fmt(q)+" × "+fmt(it.price)+" = "+fmt(q*it.price)+" ج.م")); });
+    msg.push("إجمالي القسم: "+fmt(g.sum)+" ج.م",""); });
+  msg.push(bar,"عدد الأصناف: "+t.lines+" · عدد القطع: "+fmt(t.pcs),"*الإجمالي: "+fmt(t.sum)+" ج.م*"+(t.ask?" (غير شامل الأصناف اللي سعرها عند الطلب)":""));
+  window.open("https://wa.me/"+wa+"?text="+encodeURIComponent(msg.join("\n")),"_blank","noopener");
+  setStep(3);
+}
+
+/* ---------- events ---------- */
+function clearSearch(){ state.q=""; $("q").value=""; $("searchBox").classList.remove("has"); }
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-a],[data-main],[data-sub],[data-go]"); if(!b) return;
+  if(b.dataset.go!==undefined){ clearSearch(); state.sub="*"; go(b.dataset.go==="all"?"":b.dataset.go); setTimeout(toActive,30); return; }
+  if(b.dataset.main!==undefined){
+    clearSearch(); const h="m"+b.dataset.main;
+    if(location.hash.replace("#","")===h && b.classList.contains("toc")){ state.sub="*"; go(""); } else { state.sub="*"; go(h); setTimeout(toActive,30); } return; }
+  if(b.dataset.sub!==undefined){ state.sub=b.dataset.sub; route(); setTimeout(toActive,30); return; }
+  const it=items[+b.dataset.i], a=b.dataset.a; if(!it) return;
+  const q=cart[it.key]||0;
+  if(a==="add") setQty(it,1); else if(a==="inc") setQty(it,q+1); else if(a==="dec") setQty(it,q-1); else if(a==="rm") setQty(it,0);
+});
+document.addEventListener("change",e=>{ const el=e.target; if(el.dataset&&el.dataset.a==="qty"){ const it=items[+el.dataset.i]; setQty(it,parseInt(toLatin(el.value).replace(/\D/g,""),10)||0); }});
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeSheet(); if(e.key==="Enter"&&e.target.dataset&&e.target.dataset.a==="qty") e.target.blur(); });
+$("q").addEventListener("input",e=>{ state.q=e.target.value.trim(); $("searchBox").classList.toggle("has",!!state.q); route(); });
+$("qx").addEventListener("click",()=>{ clearSearch(); route(); $("q").focus(); });
+$("brand").addEventListener("click",()=>{ clearSearch(); state.sub="*"; go(""); window.scrollTo({top:0}); });
+$("review").addEventListener("click",openSheet);
+$("cartBtn").addEventListener("click",()=>{ if(totals().lines) openSheet(); else toast("السلة فاضية — ضيف أصناف الأول"); });
+$("ovX").addEventListener("click",closeSheet);
+$("ov").addEventListener("click",e=>{ if(e.target===$("ov")) closeSheet(); });
+$("send").addEventListener("click",send);
+["nm","ph","ad"].forEach(id=>$(id).addEventListener("input",()=>$(id==="nm"?"fN":id==="ph"?"fP":"fA").classList.remove("bad")));
+window.addEventListener("hashchange",()=>{ state.sub="*"; route(); });
+/* الهيدر بيصغر عند النزول، وشريط الأقسام بيظهر لما الفهرس يختفي */
+window.addEventListener("scroll",()=>{ document.body.classList.toggle("scrolled",window.scrollY>60); },{passive:true});
+if("IntersectionObserver" in window){
+  new IntersectionObserver(([en])=>{ document.body.classList.toggle("dock-on",!en.isIntersecting && en.boundingClientRect.bottom<80); },{rootMargin:"-70px 0px 0px 0px"}).observe($("toc"));
+}
+
+/* ---------- init ---------- */
+try{ cart=JSON.parse(localStorage.getItem("aman_cart_v1")||"{}")||{}; }catch(e){ cart={}; }
+let start=SNAPSHOT;
+try{ const c=JSON.parse(localStorage.getItem("aman_rows_v1")||"null"); if(CONFIG.SHEET_CSV_URL && Array.isArray(c) && c.length>4) start=c; }catch(e){}
+build(start.map(r=>[r[0],r[1],r[2],r[3],(r[4]==="ASK")?"ASK":r[4],r[5],r[6]]));
+$("foot").textContent = CONFIG.SHEET_CSV_URL ? "الأسعار بالجنيه المصري وقابلة للتغيير" : "آخر تحديث للأسعار: "+CONFIG.SNAPSHOT_DATE+" · بالجنيه المصري وقابلة للتغيير";
+if(CONFIG.ADDRESS) $("foot").insertAdjacentHTML("beforebegin",`<div>${esc(CONFIG.ADDRESS)}</div>`);
+/* ---------- تثبيت كتطبيق (PWA) ---------- */
+const isStandalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+let deferredPrompt=null;
+function initInstall(){
+  if(isStandalone()) return;
+  window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); deferredPrompt=e; $("install").classList.remove("hidden"); });
+  window.addEventListener("appinstalled",()=>{ deferredPrompt=null; $("install").classList.add("hidden"); toast("تم تثبيت التطبيق"); });
+  if(isIOS) $("install").classList.remove("hidden");
+  $("installBtn").addEventListener("click",async()=>{
+    if(deferredPrompt){ deferredPrompt.prompt(); try{ await deferredPrompt.userChoice; }catch(e){} deferredPrompt=null; $("install").classList.add("hidden"); }
+    else if(isIOS) $("iosHint").classList.toggle("hidden");
+  });
+}
+initInstall();
+if("serviceWorker" in navigator && location.protocol.indexOf("http")===0) window.addEventListener("load",()=>{ navigator.serviceWorker.register("sw.js").catch(()=>{}); });
+
+setStep(1); route(); renderCart(); loadLive();
+</script>
+</body>
+</html>
