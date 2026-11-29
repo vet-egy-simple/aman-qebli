@@ -18,13 +18,13 @@
 <style>
 /* ===== نظام التصميم — أمان =====
    الخط: Cairo فقط (400 نص · 500 ثانوي · 600 عناوين فرعية · 700 عناوين وأسعار)
-   اللون: أبيض ناصع + رمادي بارد فاتح + فحمي، وأحمر الشعار للأفعال والأسعار، والذهبي لتفاصيل صغيرة بس
+   اللون: أبيض ناصع + أسود للأزرار والأفعال + ذهبي للتفاصيل والتأكيد
    بصمة أمان: (1) الخط المزدوج عنابي/ذهبي المستوحى من حلقات الشعار فوق كل عنوان
               (2) "شريط السعر" في أسفل كل منتج: السعر والإضافة في شريط واحد، والشريط كله بيتحوّل لعنابي لما الصنف يدخل السلة
               (3) شريط السلة السفلي بنفس لغة الشريط */
 :root{
   --bg:#FFFFFF; --surface:#FFFFFF; --gray:#F3F4F6; --rule:#E5E7EB; --rule2:#CBD0D8;
-  --ink:#1F2328; --muted:#6B7280; --burg:#B5121B; --burg-d:#8F0D14; --tint:#FDEDEE; --gold:#D4A72C;
+  --ink:#111111; --muted:#6C6C67; --burg:#B5121B; --burg-d:#8F0D14; --tint:#FDEDEE; --gold:#C9A227; --gold-d:#A98512; --gold-l:#F4E7B5; --danger:#B3261E;
   --r:12px; --ease:cubic-bezier(.2,.8,.2,1);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -292,6 +292,87 @@ footer.site strong{display:block;margin-bottom:2px;color:var(--burg);font-size:1
   .toast{bottom:28px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+/* ===== أحمر طاغي + أسود وذهبي للتفاصيل ===== */
+.brand b{color:var(--burg)}
+.top{border-bottom:2px solid var(--burg);box-shadow:0 3px 0 -1px var(--gold)}
+.badge{background:var(--burg);color:#fff}
+.steps li.cur{color:var(--burg)}
+.steps li.cur .mk{border-color:var(--burg);background:var(--burg);box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--gold)}
+.intro h1{color:var(--burg)}
+.tab[aria-pressed="true"]{color:var(--burg);border-bottom-color:var(--burg)}
+.tab[aria-pressed="true"] .tc{background:var(--burg);color:#fff}
+.vsw button[aria-pressed="true"]{background:var(--burg);color:#fff}
+.sb[aria-pressed="true"]{background:var(--burg);border-color:var(--burg)}
+.secw h2{color:var(--burg)}
+.subh{color:var(--burg)}
+.tag{background:var(--gold);border-color:var(--gold);color:#111}
+.pr{color:var(--burg)}
+.add{background:var(--burg);color:#fff}
+.add:hover{background:var(--burg-d)}
+.card.in{border-color:var(--burg)}
+.card.in .bar{background:var(--burg);border-top-color:var(--burg)}
+.card.in .pr{color:#fff}
+.qty{--fg:#fff}
+.bar{background:var(--tint)}
+.install button:hover{background:var(--burg);color:#fff}
+footer.site{background:var(--burg);color:rgba(255,255,255,.85);border-top:0;padding:22px 12px 14px;margin-top:44px;box-shadow:0 -3px 0 var(--gold)}
+footer.site::before{display:none}
+footer.site strong{color:#fff}
+.cb{background:var(--burg)}
+.cb .tx b{color:#fff}
+.cb .go{background:#fff;color:var(--burg)}
+.cb .ci b{background:var(--gold);color:#111}
+.total b{color:var(--burg)}
+.lh{color:var(--burg)}
+.send{background:var(--burg);color:#fff}
+.send:hover{background:var(--burg-d)}
+.sheet-h{background:var(--burg);color:#fff;border-bottom:3px solid var(--gold)}
+.sheet-h .x{color:#fff}
+
+/* ===== كروت المنتجات — شكل كتالوج احترافي ===== */
+.grid{gap:12px}
+.card{border-radius:10px;border:1px solid var(--rule);background:#fff;box-shadow:0 1px 2px rgba(17,17,17,.04);transition:border-color .2s,box-shadow .2s,transform .2s}
+.card:hover{border-color:var(--rule2);box-shadow:0 6px 18px rgba(17,17,17,.07);transform:translateY(-1px)}
+.card .body{padding:14px 14px 10px;gap:5px}
+.card .co{font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--burg);display:flex;align-items:center;gap:6px}
+.card .co::before{content:"";width:12px;height:2px;background:var(--gold);flex:none}
+.card .nm{font-size:15.5px;font-weight:700;line-height:1.5;color:var(--ink)}
+.card .ds{font-size:12px;color:var(--muted)}
+.bar{margin:0 14px;padding:10px 0 12px;min-height:0;align-items:center;gap:8px;background:none;border-top:1px solid var(--rule)}
+.pr{padding:0;font-size:21px;font-weight:700;color:var(--burg);gap:5px}
+.pr small{font-size:11.5px;font-weight:500;color:var(--muted)}
+.pr.ask{font-size:12.5px;color:var(--muted)}
+.add{height:40px;min-width:40px;padding:0 12px;border-radius:8px;background:var(--burg);color:#fff;box-shadow:none}
+.add:hover{background:var(--burg-d)}
+.qty{--fg:var(--burg);height:40px;max-width:122px;border:1px solid var(--burg);border-radius:8px;background:#fff;overflow:hidden}
+.qty button:hover{background:var(--tint)}
+.qty button:active{background:#F8D9DB}
+.qty input{border-inline:1px solid rgba(181,18,27,.22);color:var(--ink)}
+.card.in{border-color:var(--burg);box-shadow:inset -3px 0 0 var(--burg),0 1px 2px rgba(17,17,17,.04);background:#fff}
+.card.in .bar{background:none;border-top-color:var(--rule)}
+.card.in .pr{color:var(--burg)}
+.card.in .pr small{display:inline}
+.tag{background:var(--gold);border:0;border-radius:3px;color:#111;padding:0 7px}
+body[data-view="list"] .card,body[data-view="list"] .card:hover{box-shadow:none;transform:none}
+body[data-view="list"] .card .co::before{display:none}
+body[data-view="list"] .bar{margin:0;padding:0;border:0;background:none}
+body[data-view="list"] .add,body[data-view="list"] .qty{border-radius:8px}
+body[data-view="list"] .card.in{box-shadow:inset -3px 0 0 var(--burg)}
+body[data-view="list"] .card.in .pr{color:var(--burg)}
+body[data-view="list"] .pr{font-size:18px}
+.sk .bar{min-height:58px}
+
+@media (max-width:639px){
+  body:not([data-view="list"]) .bar{flex-direction:column;align-items:stretch;gap:10px;padding:10px 0 14px}
+  body:not([data-view="list"]) .pr{justify-content:flex-start}
+  body:not([data-view="list"]) .ctl{justify-content:stretch;flex:none;width:100%}
+  body:not([data-view="list"]) .add{width:100%;flex:1}
+  body:not([data-view="list"]) .add .t{display:inline}
+  body:not([data-view="list"]) .qty{max-width:none;width:100%}
+  body:not([data-view="list"]) .qty button{max-width:none}
+}
 </style>
 </head>
 <body data-view="grid">
